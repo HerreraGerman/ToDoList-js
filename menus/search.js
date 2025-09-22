@@ -1,3 +1,4 @@
+import { viewTask } from '../prompt/getMenu.js';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 
@@ -22,6 +23,7 @@ export function chooseEdit(foundList, foundCount) {
         console.log("Introduce el numero o 0 para volver.");
         let i = prompt();
         if (isNaN(i) || i == 0 || foundList[Math.floor(i).title == undefined]) {
+            console.clear();
             return false;
         }
         else {

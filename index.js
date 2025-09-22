@@ -38,11 +38,16 @@ async function main() {
                 break;
             case 2:
                 console.clear();
-                console.log("Ingrese el titulo de la tarea a buscar:");
-                newTask = searchTask(taskList, prompt())
-                if (newTask) {
-                    taskMake(newTask);
-                    newTask = null;
+                if (taskList.length == 0) {
+                    console.log("Tu lista de tareas se encuentra vacia!");
+                }
+                else {
+                    console.log("Ingrese el titulo de la tarea a buscar:");
+                    newTask = searchTask(taskList, prompt())
+                    if (newTask) {
+                        taskMake(newTask);
+                        newTask = null;
+                    }
                 }
                 break;
             case 3:
