@@ -9,13 +9,8 @@ export function isNewEmptyCheck(newTask) {
 }
 
 export function dateCheck(dateString) {
-    let result = dates.parseISO(dateString);
-    if (isNaN(result.getTime())) {
-        return false;
-    }
-    else {
-        return true;
-    }
+    let result = dates.parse(dateString, 'yyyy-MM-dd', new Date());
+    return dates.isValid(result);
 }
 
 export function rangeCheck(number, max) {

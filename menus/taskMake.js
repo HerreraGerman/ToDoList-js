@@ -3,12 +3,10 @@ import { makeMenu } from '../text/menus.js';
 import * as taskMakeData from '../prompt/taskMakeData.js';
 import * as mapas from '../task/maps.js';
 import { isNewEmptyCheck, rangeCheck } from './check.js';
-import { createRequire } from 'module';
-const require = createRequire(import.meta.url);
-
-const prompt = require('prompt-sync')();
+import promptSync from 'prompt-sync';
 
 export function taskMake(editTask) {
+    const prompt = promptSync();
     let loop = true;
     let check = true;
     let menu = 0;
@@ -25,7 +23,7 @@ export function taskMake(editTask) {
     do{
         console.clear();
         makeMenu(newTask, mapas.estados, mapas.dificultades, newFlag);
-        menu = Number(prompt());
+        menu = Number(prompt("> "));
         switch (menu) {
             case 1: // Nombre
                 console.clear();   

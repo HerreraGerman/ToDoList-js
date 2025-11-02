@@ -13,8 +13,8 @@ export function searchTask(taskList, busqueda) {
             foundList[foundCount] = taskList[i];
             console.log("[" + foundCount + "]" + taskList[i].titulo);
         }
-        return chooseEdit(foundList, foundCount);
     }
+    return chooseEdit(foundList, foundCount);
 }
 
 export function chooseEdit(foundList, foundCount) {
@@ -22,12 +22,13 @@ export function chooseEdit(foundList, foundCount) {
         console.log("Deseas ver los detalles de alguna tarea?");
         console.log("Introduce el numero o 0 para volver.");
         let i = prompt();
-        if (isNaN(i) || i == 0 || foundList[Math.floor(i).title == undefined]) {
+        let index = Math.floor(i);
+        if (isNaN(index) || index == 0 || !foundList[index]) {
             console.clear();
             return false;
         }
         else {
-            return foundList[Math.floor(i)];
+            return foundList[index];
         }
     }
 }

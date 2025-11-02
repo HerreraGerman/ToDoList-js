@@ -1,13 +1,11 @@
 import { chooseEdit } from '../menus/search.js';
-import { createRequire } from 'module';
-const require = createRequire(import.meta.url);
-
-const prompt = require('prompt-sync')();
+import promptSync from 'prompt-sync';
 
 export function viewTask(taskList) {
+    const prompt = promptSync();
     let foundCount = 0;
     let foundList = [];
-    let filter = Number(prompt());
+    let filter = Number(prompt("> "));
     let filterType = null;
     console.clear();
     switch (filter) {
